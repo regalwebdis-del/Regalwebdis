@@ -1,69 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>services</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | YN.</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --black: #101010;
   --white: #f4f4f1;
   --muted: #999995;
-  --line: rgba(16, 16, 16, .18);
+  --line: rgba(16,16,16,.18);
   --mono: "DM Mono", monospace;
   --sans: "Manrope", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--white); color: var(--black); font-family: var(--sans); }
-a { color: inherit; text-decoration: none; }
-.site-header { height: 82px; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.logo { font-size: 25px; font-weight: 800; letter-spacing: -2px; }
-.logo span { color: #888; }
-nav { display: flex; gap: 34px; }
-nav a, .header-cta { font-size: 12px; font-weight: 700; }
-nav a { transition: opacity .2s; }
-nav a:hover, .social-links a:hover, .footer a:hover { opacity: .55; }
-/* .header-cta { border: 1px solid var(--black); padding: 12px 17px; border-radius: 30px; }
-.header-cta span { margin-left: 12px; }
-.section { padding: 105px 12%; }
-.hero { min-height: 690px; padding-top: 120px; display: flex; flex-direction: column; justify-content: center; }
-.eyebrow, .section-label, .hero-meta, .project-number, .project-tags, .tool-row > span, .footer p, .footer > a:last-child { font: 10px var(--mono); letter-spacing: .08em; }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 35px; } */
-   
-   </style>
-</head>
-<body>
-    
-<header class="site-header">
-&#x20;   <a class="logo" href="index.html">YN<span>.</span></a>
 
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  height: 82px;
+  padding: 0 7.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.logo span { color: #888; }
+
+nav {
+  display: flex;
+  gap: 34px;
+}
+
+nav a, .header-cta {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+nav a:hover { opacity: .5; }
+
+.header-cta {
+  border: 1px solid var(--black);
+  padding: 12px 20px;
+  border-radius: 30px;
+}
+
+.header-cta:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.container {
+  padding: 100px 12%;
+}
+
+.eyebrow {
+  font: 11px var(--mono);
+  letter-spacing: .1em;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 110px);
+  line-height: .95;
+  letter-spacing: -8px;
+  margin: 0;
+  max-width: 900px;
+}
+
+.hero h1 span {
+  color: #999;
+}
+
+.hero-description {
+  max-width: 480px;
+  color: #777;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 35px;
+}
+
+.services {
+  border-top: 1px solid var(--line);
+  margin-top: 80px;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 70px 1fr 40px;
+  align-items: center;
+  gap: 25px;
+  padding: 45px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.service:hover {
+  padding-left: 15px;
+}
+
+.number {
+  font: 12px var(--mono);
+  color: #999;
+}
+
+.service h2 {
+  font-size: 28px;
+  letter-spacing: -1.5px;
+  margin: 0 0 12px;
+}
+
+.service p {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0;
+}
+
+.arrow {
+  font-size: 24px;
+}
+
+.service:hover .arrow {
+  transform: translate(5px,-5px);
+}
+
+.cta {
+  background: var(--black);
+  color: var(--white);
+  padding: 90px 12%;
+  margin-top: 100px;
+}
+
+.cta h2 {
+  font-size: clamp(40px, 6vw, 75px);
+  letter-spacing: -4px;
+  line-height: 1.05;
+  max-width: 750px;
+}
+.ABC {
+  font-size: clamp(40px, 6vw, 75px);
+  letter-spacing: -4px;
+  line-height: 1.05;
+  max-width: 750px;
+  color: #999;
+}
+.cta p {
+  color: #999;
+  font-size: 14px;
+  margin: 25px 0 35px;
+}
+
+.cta a {
+  display: inline-block;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cta a:hover {
+  background: white;
+  color: black;
+}
+
+footer {
+  padding: 30px 7.2%;
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--mono);
+  color: #888;
+}
+
+@media(max-width:700px) {
+  .site-header { padding: 0 5%; }
+  nav { gap: 12px; }
+  nav a { font-size: 10px; }
+  .header-cta { display: none; }
+  .container { padding: 75px 7%; }
+  .hero h1 { letter-spacing: -4px; }
+  .service { grid-template-columns: 35px 1fr 25px; gap: 12px; }
+  .service h2 { font-size: 21px; }
+  .cta { padding: 75px 7%; }
+  footer { padding: 25px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+<a class="logo" href="index.html">YN<span>.</span></a>
 
 <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="index.html#work">Projects</a>
-    <a href="index.html#skills">Skills</a>
-    <a href="index.html#contact">Contact</a>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="index.html#work">Projects</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#contact">Contact</a>
 </nav>
 
-<a class="header-cta" href="TALK.html">
-    Let's Talk ↗
-</a>
-
+<a class="header-cta" href="TALK.html">Let's Talk ↗</a>
 
 </header>
 
 <main>
-   <section class="intro">
-    
-   </section>
+
+<section class="container hero">
+
+<p class="eyebrow">01 / WHAT I OFFER</p>
+
+<h1>
+Digital<br>
+Services<span>.</span>
+</h1>
+
+<p class="hero-description">
+Creative digital solutions designed to build, improve and maintain your online presence. Explore the services I offer to bring your ideas to life.
+</p>
+
+<div class="services">
+
+<div class="service">
+<span class="number">01</span>
+<div>
+<h2>Website Development</h2>
+<p>Transform your ideas into modern, responsive and visually appealing websites built to create a strong digital presence.</p>
+</div>
+ <a href="TALK.html"> <span class="arrow">  ↗</span></a>
+</div>
+
+<div class="service">
+<span class="number">02</span>
+<div>
+<h2>Website Redesign</h2>
+<p>Give your existing website a fresh look with improved layouts, modern aesthetics and a better user experience.</p>
+</div>
+<a href="TALK.html"> <span class="arrow">  ↗</span></a>
+</div>
+
+<div class="service">
+<span class="number">03</span>
+<div>
+<h2>Website Maintenance</h2>
+<p>Already have a website? Let us keep it running at its best with regular updates, bug fixes and performance improvements.</p>
+</div>
+<a href="TALK2.html"> <span class="arrow">  ↗</span></a>
+</div>
+
+<div class="service">
+<span class="number">04</span>
+<div>
+<h2>Technical Support</h2>
+<p>Get assistance with website issues, broken layouts, functionality errors and other technical problems.</p>
+</div>
+<a href="TALK2.html"> <span class="arrow">  ↗</span></a>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<p class="eyebrow">02 / LET'S CONNECT</p>
+
+<h2 class="ABC">Have a project in mind?</h2>
+
+<p>Let's discuss your ideas and create something meaningful together.</p>
+
+<a href="TALK.html">Start a Conversation ↗</a>
+
+</section>
 
 </main>
 
-    
+<footer>
+<span>© 2026 YN. ALL RIGHTS RESERVED.</span>
+<span>DESIGNED WITH PURPOSE.</span>
+</footer>
+<script src="animations.js"></script>
+
 </body>
 </html>

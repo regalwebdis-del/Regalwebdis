@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Talk | Services</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      min-height: 82px;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header a:not(.logo) {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-align: right;
+    }
+
+    main {
+      width: min(750px, 100%);
+      margin: 0 auto;
+      padding: 80px 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 55px);
+      line-height: 1;
+      letter-spacing: -3px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      max-width: 590px;
+      color: #888;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 55px;
+    }
+
+    .form-group {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 15px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #444;
+      border-radius: 0;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      font-family: Arial, sans-serif;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-bottom-color: #fff;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    select option {
+      background: #111;
+      color: #fff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      min-height: 52px;
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 17px 30px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #999;
+      color: #fff;
+    }
+
+    footer {
+      padding: 25px 8%;
+      border-top: 1px solid #222;
+      color: #666;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 70px;
+        padding: 16px 6%;
+      }
+
+      header a:not(.logo) {
+        max-width: 150px;
+        font-size: 10px;
+      }
+
+      main {
+        padding: 60px 7%;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .subtitle {
+        margin-bottom: 40px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="logo">RW.</a>
+    <a href="CLICK.html">BACK TO SERVICES ↗</a>
+  </header>
+
+  <main>
+    <h1>LET'S TALK.</h1>
+
+    <p class="subtitle">
+      Have a project or need help with your existing website?
+      Share your requirements and let's make it happen.
+    </p>
+
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">YOUR NAME *</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">EMAIL ADDRESS *</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="company">COMPANY / BUSINESS (OPTIONAL)</label>
+        <input type="text" id="company" name="company" placeholder="Your company name" autocomplete="organization">
+      </div>
+
+      <div class="form-group">
+        <label for="service">WHAT SERVICE DO YOU NEED? *</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option value="Website Redesign">Website Redesign</option>
+          <option value="Website Maintenance">Website Maintenance</option>
+          <option value="Technical Support">Technical Support</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="budget">YOUR BUDGET *</label>
+        <select id="budget" name="budget" required>
+          <option value="">Select your budget</option>
+          <option value="Below ₹2,000">Below ₹2,000</option>
+          <option value="₹2,000 - ₹5,000">₹2,000 - ₹5,000</option>
+          <option value="₹5,000 - ₹10,000">₹5,000 - ₹10,000</option>
+          <option value="₹10,000 - ₹20,000">₹10,000 - ₹20,000</option>
+          <option value="Above ₹20,000">Above ₹20,000</option>
+          <option value="Let's Discuss">Let's Discuss</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="deadline">EXPECTED DEADLINE *</label>
+        <select id="deadline" name="deadline" required>
+          <option value="">Select deadline</option>
+          <option value="As soon as possible">As soon as possible</option>
+          <option value="Within a week">Within a week</option>
+          <option value="Within 2 weeks">Within 2 weeks</option>
+          <option value="Flexible">Flexible</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="details">PROJECT DETAILS *</label>
+        <textarea id="details" name="details" placeholder="Tell me about your website, requirements or issues..." required></textarea>
+      </div>
+
+      <button type="submit">SEND INQUIRY ↗</button>
+    </form>
+  </main>
+
+  <footer>© 2026 PORTFOLIO. ALL RIGHTS RESERVED.</footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!this.reportValidity()) {
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const company = document.getElementById("company").value.trim();
+      const service = document.getElementById("service").value;
+      const budget = document.getElementById("budget").value;
+      const deadline = document.getElementById("deadline").value;
+      const details = document.getElementById("details").value.trim();
+
+      const subject = "New Service Inquiry - " + name;
+      const message = [
+        "NEW SERVICE INQUIRY",
+        "",
+        "Name: " + name,
+        "Email: " + email,
+        "Company: " + (company || "Not provided"),
+        "",
+        "Service Required: " + service,
+        "Budget: " + budget,
+        "Deadline: " + deadline,
+        "",
+        "Project Details:",
+        details
+      ].join("\n");
+
+      const mailto =
+        "mailto:regalwebdis@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(message);
+
+      window.location.href = mailto;
+    });
+  </script>
+  <script src="animations.js"></script>
+</body>
+</html>

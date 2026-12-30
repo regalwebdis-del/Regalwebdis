@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body { margin: 0; background: var(--white); color: var(--black); font-family: var(--sans); }
 a { color: inherit; text-decoration: none; }
 .site-header { height: 82px; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
@@ -18,7 +18,6 @@ a { color: inherit; text-decoration: none; }
 .logo span { color: #888; }
 nav { display: flex; gap: 34px; }
 nav a, .header-cta { font-size: 12px; font-weight: 700; }
-nav a { transition: opacity .2s; }
 nav a:hover, .social-links a:hover, .footer a:hover { opacity: .55; }
 .header-cta { border: 1px solid var(--black); padding: 12px 17px; border-radius: 30px; }
 .header-cta span { margin-left: 12px; }
@@ -32,7 +31,7 @@ h1 span, h2 em { font-weight: 400; font-family: Georgia, serif; }
 .hero-bottom { display: flex; justify-content: space-between; align-items: end; margin-top: 55px; }
 .hero-intro { max-width: 390px; font-size: 15px; line-height: 1.8; color: #555; }
 .hero-intro strong { color: var(--black); }
-.round-link { width: 54px; height: 54px; border: 1px solid var(--black); border-radius: 50%; display: grid; place-items: center; font-size: 22px; transition: background .2s, color .2s; }
+.round-link { width: 54px; height: 54px; border: 1px solid var(--black); border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
 .round-link:hover { background: var(--black); color: var(--white); }
 .hero-meta { display: flex; justify-content: space-between; margin-top: 65px; color: #ffffff; }
 .section-label { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #e9d9d9; }
@@ -58,7 +57,7 @@ h2 { font-size: clamp(43px, 6vw, 76px); line-height: 1.04; letter-spacing: -.075
 .project-info p { margin: 0; color: #888; font-size: 11px; }
 .project-tags { display: flex; gap: 8px; flex-wrap: wrap; color: #777; }
 .project-tags span { border: 1px solid var(--line); border-radius: 20px; padding: 7px 10px; font-size: 9px; }
-.project-arrow { font-size: 22px; text-align: right; transition: transform .2s; }
+.project-arrow { font-size: 22px; text-align: right; }
 .project:hover .project-arrow { transform: translate(4px, -4px); }
 .skills { background: var(--black); color: var(--white); }
 .skills .section-label { border-color: #444; color: #aaa; }
@@ -81,16 +80,25 @@ h2 { font-size: clamp(43px, 6vw, 76px); line-height: 1.04; letter-spacing: -.075
 
 @media (max-width: 700px) {
   .site-header { height: 70px; padding: 0 6%; }
-  nav { gap: 13px; }
-  nav a { font-size: 10px; }
+  nav { gap: 10px; min-width: 0; }
+  nav a { font-size: 9px; white-space: nowrap; }
   .header-cta { display: none; }
   .section { padding: 75px 7%; }
   .hero { min-height: 620px; padding-top: 90px; }
-  h1 { font-size: clamp(48px, 13vw, 78px); }
+  h1 { font-size: clamp(40px, 12vw, 68px); letter-spacing: -.06em; }
+  h2, .def, .abc { font-size: clamp(36px, 10vw, 56px); letter-spacing: -.06em; }
   .hero-bottom { margin-top: 35px; }
-  .hero-intro { max-width: 75%; font-size: 13px; }
+  .hero-bottom { align-items: flex-start; gap: 20px; }
+  .hero-intro { max-width: calc(100% - 74px); font-size: 13px; }
+  .round-link { flex: 0 0 54px; }
   .hero-meta { gap: 20px; font-size: 8px; }
   .about-grid { grid-template-columns: 1fr; gap: 35px; padding-top: 50px; }
+  .about-grid2 { display: grid; grid-template-columns: 1fr; gap: 35px; }
+  .about-hero { min-height: auto; }
+  .about-lead { max-width: 100%; }
+  .facts-grid { grid-template-columns: 1fr; gap: 30px; }
+  .fact { border-top: 1px solid var(--line); padding-top: 18px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 12px; }
   .work-heading { align-items: start; flex-direction: column; gap: 20px; }
   .project { grid-template-columns: 30px 1fr 30px; gap: 10px; }
   .project-tags { grid-column: 2; grid-row: 2; }
@@ -103,4 +111,63 @@ h2 { font-size: clamp(43px, 6vw, 76px); line-height: 1.04; letter-spacing: -.075
   .social-links { gap: 17px; flex-wrap: wrap; margin-top: 60px; }
   .footer { padding: 20px 6%; gap: 15px; flex-wrap: wrap; }
   .footer p { order: 3; width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .site-header { height: 64px; }
+  .logo { font-size: 21px; }
+  nav { gap: 7px; }
+  nav a { font-size: 8px; }
+  .hero-meta { flex-direction: column; }
+  .section-label,
+  .section-label2 { gap: 12px; font-size: 8px; }
+  .project { grid-template-columns: 24px minmax(0, 1fr) 24px; }
+  .project-info h3 { font-size: 17px; }
+  .project-tags span { font-size: 8px; }
+  .social-links { align-items: flex-start; flex-direction: column; }
+  .contact-link { gap: 20px; }
+  .footer { align-items: flex-start; flex-direction: column; }
+}
+
+/* Basic bidirectional scroll reveal for paragraphs and H2 headings */
+.js-ready p.scroll-reveal,
+.js-ready h2.scroll-reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-offset, 28px));
+  transition:
+    opacity .55s ease,
+    transform .55s cubic-bezier(.16, 1, .3, 1);
+  will-change: opacity, transform;
+}
+
+.js-ready p.scroll-reveal.is-visible,
+.js-ready h2.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shared about-page layout */
+.about-hero { min-height: 520px; display: flex; flex-direction: column; justify-content: center; }
+.about-hero h1 { max-width: 900px; }
+.about-lead { max-width: 580px; margin-top: 28px; color: #666; line-height: 1.8; }
+.about-grid2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12%; }
+.facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 50px; }
+.fact { border-top: 1px solid var(--line); padding-top: 18px; }
+.fact > span, .timeline-date { font: 10px var(--mono); color: #777; }
+.fact h3 { margin: 22px 0 10px; font-size: 22px; }
+.fact p { color: #777; line-height: 1.7; }
+.experience h2 { padding: 55px 0; }
+.timeline { border-top: 1px solid var(--line); }
+.timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 30px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.timeline-item h3 { margin: 0 0 10px; font-size: 20px; }
+.timeline-item p { color: #777; line-height: 1.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-ready p.scroll-reveal,
+  .js-ready h2.scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
